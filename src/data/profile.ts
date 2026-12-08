@@ -50,7 +50,7 @@ export const PROFILE = {
   location: "Bengaluru, India",
   email: "pathakankur384@gmail.com",
   phone: "+91 8299728977",
-  headline: "I engineer scalable microservices, Rust GitOps platforms, and AI systems.",
+  headline: "I engineer Python & Rust microservices, Kubernetes GitOps, and AI systems.",
   summary:
     "Software Development Engineer with 5 years of experience designing and developing scalable microservices, high-performance APIs, and cloud-native applications across Python, Rust, Kubernetes, Argo CD, and RAG pipelines.",
   education: {

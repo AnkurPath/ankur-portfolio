@@ -73,10 +73,10 @@ export function JourneySection() {
             className="animate-fade-up mt-5 text-base sm:text-xl leading-relaxed text-[#b9b9c0] max-w-2xl"
             style={{ animationDelay: "0.08s" }}
           >
-            I&apos;m <strong className="font-semibold text-[#f1f1ec]">{PROFILE.name}</strong>. I design scalable microservices in{" "}
-            <span className="text-[#f1f1ec]">Python</span> and{" "}
-            <span className="text-[#fff500] font-semibold">Rust</span>, automate multi-tenant Kubernetes with{" "}
-            <span className="text-[#f1f1ec]">Argo CD</span>, and ship RAG &amp; LLM reasoning engines.
+            I&apos;m <strong className="font-semibold text-[#f1f1ec]">{PROFILE.name}</strong>. 5 years building high-performance APIs in{" "}
+            <span className="text-[#fff500] font-semibold">Python</span> (FastAPI) and{" "}
+            <span className="text-[#fff500] font-semibold">Rust</span> (Tonic gRPC), automating Kubernetes with{" "}
+            <span className="text-[#f1f1ec]">Argo CD</span>, and shipping RAG &amp; LLM systems.
           </p>
 
           <div
