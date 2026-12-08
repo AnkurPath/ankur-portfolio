@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DotFieldCanvas } from "@/components/DotFieldCanvas";
 
 const BRANCHES = [
   {
@@ -27,7 +26,6 @@ const BRANCHES = [
 export default function NotFound() {
   return (
     <section className="relative min-h-[75vh] flex items-center justify-center px-4 sm:px-8 py-16 overflow-hidden">
-      <DotFieldCanvas />
       <div className="relative z-10 w-full max-w-2xl rounded-2xl border border-[#26262d] bg-[#15151a]/95 p-6 sm:p-8 shadow-2xl">
         <div className="flex items-center gap-2 pb-4 border-b border-[#26262d]">
           <span className="h-3 w-3 rounded-full bg-[#ff6b6b]" />

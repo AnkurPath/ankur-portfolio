@@ -2,7 +2,7 @@ import { LINKS, PROFILE } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#26262d] px-4 sm:px-8 py-8">
+    <footer className="relative z-10 border-t border-[#26262d] px-4 sm:px-8 py-8">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#9d9da5]">
         <div className="flex flex-wrap items-center gap-3">
           <span>© 2026 {PROFILE.name}</span>

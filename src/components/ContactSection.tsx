@@ -2,7 +2,6 @@
 
 import { FormEvent, KeyboardEvent, useState } from "react";
 import { LINKS, PROFILE } from "@/data/profile";
-import { DotFieldCanvas } from "./DotFieldCanvas";
 
 const TOPICS = [
   "Backend & Rust/Python",
@@ -78,7 +77,6 @@ export function ContactSection() {
       aria-labelledby="contact-title"
       className="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-8 scroll-mt-20"
     >
-      <DotFieldCanvas />
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column */}

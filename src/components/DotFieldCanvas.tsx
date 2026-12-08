@@ -30,9 +30,8 @@ export function DotFieldCanvas({ className = "" }: { className?: string }) {
     let ripples: Ripple[] = [];
 
     const resize = () => {
-      const rect = canvas.parentElement?.getBoundingClientRect();
-      width = rect ? rect.width : window.innerWidth;
-      height = rect ? rect.height : window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -41,33 +40,17 @@ export function DotFieldCanvas({ className = "" }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const getLocalPoint = (clientX: number, clientY: number) => {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top,
-        inside:
-          clientX >= rect.left - 80 &&
-          clientX <= rect.right + 80 &&
-          clientY >= rect.top - 80 &&
-          clientY <= rect.bottom + 80,
-      };
-    };
-
     const onPointerMove = (e: PointerEvent) => {
-      const pt = getLocalPoint(e.clientX, e.clientY);
-      mouse.x = pt.x;
-      mouse.y = pt.y;
-      mouse.active = pt.inside;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
     };
 
     const onPointerDown = (e: PointerEvent) => {
       if (prefersReducedMotion) return;
-      const pt = getLocalPoint(e.clientX, e.clientY);
-      if (!pt.inside) return;
       ripples.push({
-        x: pt.x,
-        y: pt.y,
+        x: e.clientX,
+        y: e.clientY,
         t: performance.now(),
         big: false,
       });
@@ -76,9 +59,8 @@ export function DotFieldCanvas({ className = "" }: { className?: string }) {
     const onCustomRipple = (e: Event) => {
       if (prefersReducedMotion) return;
       const detail = (e as CustomEvent<{ clientX?: number; clientY?: number; big?: boolean }>).detail;
-      const rect = canvas.getBoundingClientRect();
-      const x = detail?.clientX !== undefined ? detail.clientX - rect.left : width * 0.5;
-      const y = detail?.clientY !== undefined ? detail.clientY - rect.top : height * 0.45;
+      const x = detail?.clientX !== undefined ? detail.clientX : width * 0.5;
+      const y = detail?.clientY !== undefined ? detail.clientY : height * 0.45;
       ripples.push({
         x,
         y,
@@ -192,7 +174,7 @@ export function DotFieldCanvas({ className = "" }: { className?: string }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+      className={`pointer-events-none fixed inset-0 z-0 h-full w-full ${className}`}
     />
   );
 }

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { CAREER_COMMITS, LINKS, PROFILE } from "@/data/profile";
-import { DotFieldCanvas } from "./DotFieldCanvas";
 
 interface NodeCoord {
   x: number;
@@ -47,8 +46,6 @@ export function JourneySection() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden border-b border-[#26262d]"
     >
-      <DotFieldCanvas />
-
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8 pt-10 sm:pt-16 pb-16 sm:pb-24">
         {/* Hero Intro */}
         <div className="max-w-3xl">
