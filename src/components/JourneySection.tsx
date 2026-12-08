@@ -30,10 +30,13 @@ export function JourneySection() {
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  const selectCommit = (idx: number) => {
+  const selectCommit = (idx: number, emitBigRipple = false) => {
     const clamped = Math.max(0, Math.min(CAREER_COMMITS.length - 1, idx));
     setActiveIdx(clamped);
     setVisited((prev) => new Set(prev).add(clamped));
+    if (emitBigRipple) {
+      window.dispatchEvent(new CustomEvent("dotfield:ripple", { detail: { big: true } }));
+    }
   };
 
   const active = CAREER_COMMITS[activeIdx];
@@ -164,10 +167,10 @@ export function JourneySection() {
           onKeyDown={(e) => {
             if (e.key === "ArrowLeft") {
               e.preventDefault();
-              selectCommit(activeIdx - 1);
+              selectCommit(activeIdx - 1, true);
             } else if (e.key === "ArrowRight") {
               e.preventDefault();
-              selectCommit(activeIdx + 1);
+              selectCommit(activeIdx + 1, true);
             }
           }}
           className="mt-12 sm:mt-16 scroll-mt-24 focus:outline-none"
