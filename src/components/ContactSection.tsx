@@ -266,13 +266,13 @@ export function ContactSection() {
               </div>
             )}
 
-            <div className="pt-4 border-t border-[#26262d] flex flex-wrap items-center gap-4 text-xs font-mono-code text-[#7f7f88]">
-              <span>Direct links:</span>
+            <div className="pt-4 border-t border-[#26262d] flex flex-wrap items-center gap-2.5 text-xs font-mono-code text-[#7f7f88]">
+              <span className="mr-auto">Prefer a DM?</span>
               <a
                 href={LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f1f1ec] hover:text-[#fff500]"
+                className="dm-pill rounded-full border border-[#26262d] px-3.5 py-1.5 text-[#f1f1ec]"
               >
                 LinkedIn ↗
               </a>
@@ -280,23 +280,25 @@ export function ContactSection() {
                 href={LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f1f1ec] hover:text-[#fff500]"
+                className="dm-pill rounded-full border border-[#26262d] px-3.5 py-1.5 text-[#f1f1ec]"
               >
                 GitHub ↗
+              </a>
+              <a
+                href={LINKS.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dm-pill rounded-full border border-[#26262d] px-3.5 py-1.5 text-[#f1f1ec]"
+              >
+                X ↗
               </a>
               <a
                 href={LINKS.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f1f1ec] hover:text-[#fff500]"
+                className="dm-pill rounded-full border border-[#26262d] px-3.5 py-1.5 text-[#f1f1ec]"
               >
                 LeetCode ↗
-              </a>
-              <a
-                href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(topic)}`}
-                className="text-[#f1f1ec] hover:text-[#fff500]"
-              >
-                Open mail app ↗
               </a>
             </div>
           </form>

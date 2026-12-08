@@ -136,6 +136,63 @@ body {
   animation: stampIn 0.65s var(--spring) 0.35s both;
 }
 
+/* iberezh.site style yellow fill sweeps on social icons & DM pills */
+.soc-btn,
+.dm-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s var(--ez), border-color 0.3s var(--ez), transform 0.4s var(--spring);
+}
+
+.soc-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--y);
+  transform: scale(0);
+  transition: transform 0.4s var(--ez);
+}
+
+.dm-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--y);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ez);
+}
+
+@media (hover: hover) {
+  .soc-btn:hover {
+    color: var(--yi);
+    border-color: var(--y);
+    transform: translateY(-2px);
+  }
+  .soc-btn:hover::before {
+    transform: scale(1);
+  }
+  .soc-btn:hover svg {
+    transform: scale(1.12) rotate(-8deg);
+  }
+  .dm-pill:hover {
+    color: var(--yi);
+    border-color: var(--y);
+  }
+  .dm-pill:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.soc-btn svg {
+  transition: transform 0.4s var(--spring);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

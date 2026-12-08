@@ -32,14 +32,11 @@ export interface SkillGroup {
   items: { name: string; detail: string }[];
 }
 
-/**
- * Central profile & links configuration.
- * Update the placeholder URLs below with your exact GitHub, LinkedIn, LeetCode, and project URLs.
- */
 export const LINKS = {
-  github: "https://github.com/YOUR_GITHUB_USERNAME",
-  linkedin: "https://www.linkedin.com/in/YOUR_LINKEDIN_HANDLE",
-  leetcode: "https://leetcode.com/u/YOUR_LEETCODE_HANDLE",
+  github: "https://github.com/AnkurPath",
+  linkedin: "https://www.linkedin.com/in/ankur-kumar-pathak-56b86b168/",
+  leetcode: "https://www.leetcode.com/ankur_pathak",
+  x: "https://x.com/ankurpathak_12",
   email: "mailto:pathakankur384@gmail.com",
   phone: "tel:+918299728977",
 };
@@ -215,7 +212,6 @@ export const PROJECTS: ProjectItem[] = [
       "Eliminated manual cluster drift using GitOps sync with Argo CD & Helm",
     ],
     stack: ["Rust", "Tonic", "gRPC", "Kubernetes", "Argo CD", "Helm", "Keycloak", "OPA"],
-    repoUrl: "https://github.com/YOUR_GITHUB_USERNAME",
     featured: true,
   },
   {
@@ -263,7 +259,7 @@ export const PROJECTS: ProjectItem[] = [
       "Supports multi-document contextual Q&A and structured summarization",
     ],
     stack: ["Python", "OpenAI API", "RAG", "Vector Search", "FastAPI"],
-    repoUrl: "https://github.com/YOUR_GITHUB_USERNAME",
+    repoUrl: "https://github.com/AnkurPath/notebook",
     featured: true,
   },
   {
@@ -279,7 +275,7 @@ export const PROJECTS: ProjectItem[] = [
       "Reduces variance compared to single-pass greedy LLM decoding",
     ],
     stack: ["Python", "OpenAI API", "Self-Consistency", "LLM Eval"],
-    repoUrl: "https://github.com/YOUR_GITHUB_USERNAME",
+    repoUrl: "https://github.com/AnkurPath/self-consistency-answer-engine",
     featured: false,
   },
 ];

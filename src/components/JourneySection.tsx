@@ -102,18 +102,46 @@ export function JourneySection() {
               </svg>
             </a>
 
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#2c2c34] bg-[#15151a] px-5 py-2.5 text-sm font-semibold text-[#f1f1ec] transition-colors hover:border-[#fff500]/60 hover:text-[#fff500]"
+            <button
+              type="button"
+              onClick={() => {
+                selectCommit(5);
+                document.getElementById("commit-explorer")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group inline-grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 rounded-full border border-[#26262d] bg-[#15151a]/90 px-4 py-2 text-left transition-colors hover:border-[#fff500] cursor-pointer max-w-full sm:max-w-md"
             >
-              Get in touch
-            </a>
+              <span className="row-span-2 relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fff500] opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#fff500]" />
+              </span>
+              <span className="text-xs font-bold text-[#f1f1ec] flex items-center gap-1.5">
+                WeStack · GitOps
+                <span className="font-mono-code font-normal text-[11px] text-[#7f7f88]">
+                  · Staffinity
+                </span>
+              </span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="row-span-2 w-4 h-4 text-[#fff500] transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+              <span className="text-xs text-[#9d9da5] truncate">
+                Rust gRPC + Keycloak JWT + OPA + Argo CD
+              </span>
+            </button>
 
             <a
               href={LINKS.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#2c2c34] bg-[#15151a]/70 px-4 py-2.5 font-mono-code text-xs font-medium text-[#9d9da5] transition-colors hover:border-[#f1f1ec]/40 hover:text-[#f1f1ec]"
+              className="dm-pill inline-flex items-center gap-2 rounded-full border border-[#2c2c34] bg-[#15151a]/70 px-4 py-2.5 font-mono-code text-xs font-medium text-[#9d9da5]"
             >
               GitHub ↗
             </a>
@@ -122,7 +150,7 @@ export function JourneySection() {
               href={LINKS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#2c2c34] bg-[#15151a]/70 px-4 py-2.5 font-mono-code text-xs font-medium text-[#9d9da5] transition-colors hover:border-[#f1f1ec]/40 hover:text-[#f1f1ec]"
+              className="dm-pill inline-flex items-center gap-2 rounded-full border border-[#2c2c34] bg-[#15151a]/70 px-4 py-2.5 font-mono-code text-xs font-medium text-[#9d9da5]"
             >
               LinkedIn ↗
             </a>
@@ -130,7 +158,20 @@ export function JourneySection() {
         </div>
 
         {/* Interactive Git Commit Graph Explorer */}
-        <div id="commit-explorer" className="mt-12 sm:mt-16 scroll-mt-24">
+        <div
+          id="commit-explorer"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              selectCommit(activeIdx - 1);
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              selectCommit(activeIdx + 1);
+            }
+          }}
+          className="mt-12 sm:mt-16 scroll-mt-24 focus:outline-none"
+        >
           {/* Animated Terminal Status Bar */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#26262d] bg-[#121217]/95 px-4 py-2.5 backdrop-blur-sm">
             <div className="flex items-center gap-2.5 font-mono-code text-xs sm:text-sm overflow-x-auto">
