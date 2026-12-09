@@ -14,5 +14,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Before Pushing / Deploying to Vercel
 
 1. Update your personal links in [`src/data/profile.ts`](src/data/profile.ts) (`LINKS.github`, `LINKS.linkedin`, `LINKS.leetcode`, and project `repoUrl` values).
-2. *(Optional)* Set `CONTACT_WEBHOOK_URL` in Vercel Environment Variables if you want contact form submissions forwarded to Slack/Discord/webhook.
-3. Push to GitHub and import the repository in [Vercel](https://vercel.com/new) (zero-config Next.js deployment).
+2. Configure email delivery in Vercel Environment Variables (`Project Settings → Environment Variables`):
+   - **`RESEND_API_KEY`**: API key from [Resend](https://resend.com/api-keys) to email submissions directly to `pathakankur384@gmail.com` (with `reply_to` set to the sender).
+   - *(Optional)* `CONTACT_TO_EMAIL` (defaults to `pathakankur384@gmail.com`), `CONTACT_FROM_EMAIL` (defaults to `Ankur Portfolio <onboarding@resend.dev>`), or `CONTACT_WEBHOOK_URL`.
+3. Push to GitHub and deploy on [Vercel](https://vercel.com/new) (zero-config Next.js deployment).
