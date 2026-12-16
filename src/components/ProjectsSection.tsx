@@ -16,7 +16,7 @@ export function ProjectsSection() {
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const featuredProjects = PROJECTS.slice(0, 4);
+  const featuredProjects = PROJECTS.filter((p) => p.featured);
 
   return (
     <section

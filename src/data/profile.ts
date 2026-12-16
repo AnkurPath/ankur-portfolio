@@ -23,6 +23,7 @@ export interface ProjectItem {
   impact: string[];
   stack: string[];
   repoUrl?: string;
+  liveUrl?: string;
   featured?: boolean;
 }
 
@@ -277,6 +278,24 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Python", "OpenAI API", "Self-Consistency", "LLM Eval"],
     repoUrl: "https://github.com/AnkurPath/self-consistency-answer-engine",
     featured: false,
+  },
+  {
+    hash: "a3fe44a",
+    slug: "btools",
+    title: "btools — Client-Side Browser Utilities",
+    context: "Open Source · React 19 + TypeScript + Vite",
+    tagline: "100% client-side CSV/TSV reader, Markdown viewer, JSON formatter & Diff suite.",
+    description:
+      "Fast, zero-upload developer utilities running entirely in the browser. Includes global drag-and-drop file routing, Cmd/Ctrl+K quick switcher, hash-based navigation, and persisted light/dark themes.",
+    impact: [
+      "CSV & TSV Reader with inline cell editing, multi-column filtering, numeric sorting, column pinning, and CSV/JSON export",
+      "Markdown Viewer with split/preview/editor modes, GFM, syntax highlighting, anchor TOC, HTML export & print-to-PDF",
+      "JSON Formatter (tree view + JSONPath copy + recursive sort) and Split/Unified Diff Viewer with .patch download",
+    ],
+    stack: ["TypeScript", "React 19", "Vite 6", "Tailwind CSS v4", "Vitest"],
+    repoUrl: "https://github.com/AnkurPath/btools",
+    liveUrl: "https://btools-ankur.vercel.app",
+    featured: true,
   },
 ];
 

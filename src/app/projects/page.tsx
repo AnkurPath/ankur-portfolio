@@ -45,16 +45,28 @@ export default function ProjectsPage() {
                 </span>
               </div>
 
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-code text-xs font-semibold text-[#f1f1ec] hover:text-[#fff500] transition-colors"
-                >
-                  GitHub ↗
-                </a>
-              )}
+              <div className="flex items-center gap-3">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-[#fff500]/50 bg-[#fff500]/10 px-3 py-1 font-mono-code text-xs font-semibold text-[#fff500] hover:bg-[#fff500] hover:text-[#0e0e11] transition-colors"
+                  >
+                    Live ↗
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono-code text-xs font-semibold text-[#f1f1ec] hover:text-[#fff500] transition-colors"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+              </div>
             </div>
 
             <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#f1f1ec]">
